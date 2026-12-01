@@ -1,0 +1,22 @@
+name: "Set up FFmpeg"
+description: >
+  Installs pinned ffmpeg and ffprobe builds from the Neuracore public bucket
+  and puts them first on PATH. Verifies the SHA256 before extraction and
+  makes sure that both binaries run. Fails if there is no pinned build for
+  the version and the runner platform. The 8.1 build is a shared build, so it
+  also puts its libraries first on LD_LIBRARY_PATH for later steps.
+
+inputs:
+  version:
+    description: "FFmpeg version to install. Empty installs the default version in install.sh."
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install FFmpeg
+      shell: bash
+      env:
+        FFMPEG_VERSION: ${{ inputs.version }}
+      run: bash "$GITHUB_ACTION_PATH/install.sh" "$FFMPEG_VERSION"
